@@ -1,74 +1,89 @@
-# Python Spatial Programming with Geopandas
+# Assignment: Spatial Python with GeoPandas — Introduction
+## Worth: 40 Points
+
+## Overview
+
+`geopandas` extends the pandas DataFrame with a `geometry` column, turning each row of your table into a spatial feature you can plot, measure, project, and spatially join. Because geopandas inherits everything from pandas, every filtering, grouping, and merging operation you learned in the previous assignment works exactly the same — you just get a bonus column that contains geometries (points, lines, or polygons). This assignment walks you through the official GeoPandas introduction tutorial to build your foundational spatial Python skills.
+
+## Prerequisites
+
+- Anaconda installed with the `geo37` environment from Assignment 3-0
+- The following libraries installed in `geo37`:
+  - `geopandas` (install via Anaconda Navigator package manager — search and install)
+  - `matplotlib` (already installed from 3-0)
+  - `shapely` (installed automatically as a geopandas dependency)
+
+> **Installing geopandas in Anaconda Navigator:** In the Environments tab, select `geo37`, change the dropdown from `Installed` to `All`, search for `geopandas`, check the box, and click `Apply`. Anaconda will resolve all dependencies automatically.
+
+After installing, return to **Home**, select the `geo37` environment, and **Launch** Spyder.
+
+## Deliverables
+
+Submit a Pull Request from a branch named `geopandas` → `master`. Your branch must contain:
+
+| File | Points | Step |
+|------|--------|------|
+| `screencap-workspace-gdf.png` | 10 pts | After reading NYC boroughs into a GeoDataFrame |
+| `screencap-gdf-dist.png` | 10 pts | After computing distances from the first feature |
+| `screencap-gdf-centroids.png` | 10 pts | Plot showing centroid locations |
+| `screencap-gdf-buffered-centroid.png` | 10 pts | Plot showing buffered centroids |
+
+> **File naming:** Note that `screencap-gdf-dist.png` must include the `.png` extension — a common mistake is to omit it.
+
+---
+
+## Background Reading
+
+Before starting, browse the following documentation. These will serve as references throughout this and later assignments:
+
+- **GeoPandas Introduction Tutorial:** [geopandas.org/en/stable/getting_started/introduction.html](https://geopandas.org/en/stable/getting_started/introduction.html)
+- **GeoPandas User Guide:** [geopandas.org/en/stable/docs/user_guide.html](https://geopandas.org/en/stable/docs/user_guide.html)
+- **Shapely Manual** (geometry objects): [shapely.readthedocs.io](https://shapely.readthedocs.io/en/stable/manual.html)
+
+GeoPandas uses the `shapely` library internally for geometry objects. You will rarely interact with `shapely` directly, but understanding its geometry types (Point, LineString, Polygon, MultiPolygon) helps when working with the geometry column.
+
+---
+
 ## Assignment
-## Worth: 40 points
 
-### Background
-We previously worked with python within the framework of QGIS but python is most flexible when used in stand-alone mode, which allows us to decouple the QGIS framework libraries from the base libraries of python and explicitly add libraries of our own. As with other languages, the power of Python comes from the plethora of high-quality libraries that extend the base functionality of the core python programming language. In the realm of spatial python there are many libraries but we will start with a couple: `geopandas`, `shapely`, `rasterio`, and `rasterstats`. 
+### Setting Up the Spyder Workspace
 
-#### GeoPandas
-Read this [tutorial](https://geopandas.org/getting_started/introduction.html)
-Browse/read the GeoPandas [user guide](https://geopandas.org/docs/user_guide.html). This will be a reference for you in this and later assignments. 
+Open Spyder (from the `geo37` environment in Anaconda Navigator). Create a new Python file in this repository's folder. You will build your script line by line, using the variable explorer to inspect your GeoDataFrames at each step.
 
-- Tutorial: https://geopandas.org/getting_started/introduction.html
-- User Guide: https://geopandas.org/docs/user_guide.html
+The editor toolbar gives you options to run a single line (`F9`), run a selection (`F9` with text highlighted), or run the entire file (`F5`). A good practice is to write a few lines, run them, inspect the results in the variable explorer, and then continue.
 
-#### Geospatial libraries and notes on documentation 
-Geospatial Library Reference:
-- [Shapely docs](https://shapely.readthedocs.io/en/stable/manual.html)
-- [Geopanda docs](http://geopandas.org/)
+### Follow the GeoPandas Introduction Tutorial
 
-Docs can be good or bad. The docs for above range from "ok" to "good" (geopandas).
-GeoPandas actually uses the `shapely` model for geometries and while it needs to be installed, there is little direct
-interaction with this library on our part except for accessing the `shapely` geometries.
+Navigate to: [geopandas.org/en/stable/getting_started/introduction.html](https://geopandas.org/en/stable/getting_started/introduction.html)
 
-### Prerequisites
-- Anaconda installed with Python 3.7
+Work through each section of the tutorial in order, taking screenshots at the four points specified below.
 
-### Directions
+#### Screenshot 1 — `screencap-workspace-gdf.png`
+Take this screenshot immediately after you have read the `nybb` (New York City boroughs) shapefile into a GeoDataFrame named `gdf` using `geopandas.read_file()`. Your Spyder workspace should show `gdf` in the variable explorer with its rows and geometry column.
 
-#### Anaconda environment setup
+#### Screenshot 2 — `screencap-gdf-dist.png`
+Take this screenshot after computing the distance from each borough geometry to the first borough in the dataset (`gdf.geometry.iloc[0]`). Your workspace should display a GeoDataFrame or Series showing the distance values.
 
-Launch Anaconda Navigator and select "Environments". We are going to create a new environment for this assignment. 
-Click the "Create" button to create a new environment. Name it "geo37"
-On the right side of Navigator is a list of installed libraries. Change the drop-down from `installed` to `All`, then search for "geopandas".
-If it doesn't show up, make sure that the `All` is selected in the drop-down.
-Click on the open box next to the name of the package to select it for download. Then, at the bottom of the panel, click on the green `Apply` button.
+#### Screenshot 3 — `screencap-gdf-centroids.png`
+Take this screenshot after extracting centroids from the borough polygons using `gdf.centroid` and plotting only the centroid locations. The plot should show points (not polygons).
 
-Do the same for `rasterio`. In the end, you will have installed the following libraries:
-- `geopandas`
-- `rasterio`
+#### Screenshot 4 — `screencap-gdf-buffered-centroid.png`
+Take this screenshot after creating buffered centroid geometries using `.buffer()` and plotting them. The plot should show the buffered circular areas around each centroid.
 
-After installing the geospatial libraries in the `geo37` environment, click on the big `Home` button at the top-left of the Navigator window to take you back to Navigator home where the applications are listed. In the drop-down next to `Applications On`, select the `geo37` Environment. Next, find the icon labeled `Spyder` and click `Install`. Once it's installed, the `Install` button will change to a `Launch` button.
+---
 
-#### Launch Spyder from Anaconda 
-Making sure to have the `geo37` environment selected, launch `Spyder`.
-This is what your Spyder IDE looks like:
- 
- ![Spyder IDE](spyder-splash.png)
- 
-Notice the three panels. In the large panel on the left (labeled `Editor`) you can write python code and take notes. In the 
-top right `Variable explorer`) you can see what variables are in scope and inspect their types and contents. In the bottom 
-right ('iPython console') is an interactive python console. You can type python directly into the console or use the icons 
-at the top of the `Editor` panel to send commands to the python console. Of note, the Gear icon in the console title bar
-will allow you to restart the "`kernel`", which restarts python and gives you a fresh environment (with no declared 
-variables or libraries imported).
+## Submission
 
-In practice, it is good to use the `Editor` window to build a working program line by line, saving your progress as a new
-python file, and then, after significant edits, restarting the kernel and running through the program line by line to make 
-sure it works from start to finish.
+1. Save all four screenshots to the `geopandas` branch of your local repository
+2. Commit: `Add four GeoPandas intro screenshots`
+3. Push and open a Pull Request from `geopandas` → `master`
+4. Do NOT merge — leave the PR open for instructor review
 
-The editor has a navigation bar that allows you to run a selection, a line, or the entire program:
+## Troubleshooting
 
-![Spyder IDE](spyder-editor-navbar.png)
-
-#### Follow GeoPandas Intro Exercise
-Follow the [Geopandas Getting Started Introduction](https://geopandas.org/getting_started/introduction.html), taking screenshots 
-of your workspace at the following parts of the intro:
-
-- `screencap-workspace-gdf.png` -> workspace showing `gdf` after reading `nybb` from file
-- `screencap-gdf-dist` -> workspace showing contents of a `GeoDataFrame` showing distances from the first one
-- `screencap-gdf-centroids.png` -> plot showing just the centroid locations
-- `screencap-gdf-buffered-centroid.png` -> plot showing buffered centroids
-
-### Deliverables
-Include the 4 screenshots `(10 pts each)` as files in a new branch named `geopandas` and create a new Pull Request to join `geopandas` with `master` _but do not merge it yourself_.
+| Problem | Solution |
+|---------|----------|
+| `ModuleNotFoundError: No module named 'geopandas'` | Confirm `geopandas` is installed in the `geo37` environment and that Spyder was launched from `geo37` in Navigator |
+| `geopandas.read_file()` fails to find the sample data | The `nybb` sample data is bundled with geopandas. Access it with `geopandas.datasets.get_path('nybb')` — no download required |
+| Plot does not appear in Spyder | Add `import matplotlib.pyplot as plt` at the top of your script and `plt.show()` after each `.plot()` call |
+| Tutorial URL returns a 404 | The stable URL is: `https://geopandas.org/en/stable/getting_started/introduction.html` — old `geopandas.org/getting_started/` links redirect here |
